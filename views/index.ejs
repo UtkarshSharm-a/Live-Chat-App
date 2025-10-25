@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+  
+/* Reset & Global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    background-color: #e6f0ff;
+}
+
+/* Main container */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+/* Title */
+.chat-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Chat box */
+.chat-box {
+    width: 100%;
+    max-width: 400px;
+    height: 75vh;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Messages area */
+.messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Single message */
+.message {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 20px;
+    background-color: #f1f1f1;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Outgoing messages */
+.outgoing-message {
+    background-color: #4caf50;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+}
+
+/* Incoming messages */
+.incoming-message {
+    background-color: #f1f1f1;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+
+/* Chat input area */
+.chat-input {
+    display: flex;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.chat-input button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #4caf50;
+    color: white;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.chat-input button:hover {
+    background-color: #45a049;
+}
+
+/* Scrollbar styling */
+.messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.messages::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 3px;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive */
+/* Extra small devices (most phones 320px - 399px) */
+@media (max-width: 399px) {
+    .chat-title {
+        font-size: 1.8rem;
+    }
+
+    .chat-box {
+        width: 95%;
+        height: 70vh;
+    }
+
+    .chat-input input {
+        font-size: 0.85rem;
+    }
+
+    .chat-input button {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Small devices (phones 400px - 599px) */
+@media (min-width: 400px) and (max-width: 599px) {
+    .chat-title {
+        font-size: 2rem;
+    }
+
+    .chat-box {
+        width: 95%;
+        height: 72vh;
+    }
+
+    .chat-input input {
+        font-size: 0.9rem;
+    }
+
+    .chat-input button {
+        padding: 9px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Medium devices (tablets 600px - 768px) */
+@media (min-width: 600px) and (max-width: 768px) {
+    .chat-title {
+        font-size: 2.5rem;
+    }
+
+    .chat-box {
+        max-width: 500px;
+        height: 75vh;
+    }
+}
+
+/* Large devices (laptops/desktops 769px - 1200px) */
+@media (min-width: 769px) and (max-width: 1200px) {
+    .chat-title {
+        font-size: 2.8rem;
+    }
+
+    .chat-box {
+        max-width: 600px;
+        height: 80vh;
+    }
+}
+
+/* Extra large devices (large screens >1200px) */
+@media (min-width: 1201px) {
+    .chat-title {
+        font-size: 3rem;
+    }
+
+    .chat-box {
+        max-width: 400px;
+        height: 80vh;
+    }
+}
+
+
+
+
+    </style>
+</head>
+
+<body>
+      <main class="chat-container">
+        <h1 class="chat-title">iChat</h1>
+
+        <div class="chat-box">
+            <div class="messages">
+                <!-- Messages will appear here -->
+            </div>
+
+            <div class="chat-input">
+                <input type="text" placeholder="Type a message..." />
+                <button>Send</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO" crossorigin="anonymous"></script>
+    <script>
+        function appendIncomingMessage(message) {
+            const messages = document.querySelector(".messages");
+            const messageDiv = document.createElement("div");
+            messageDiv.classList.add("message");
+            messageDiv.innerText = message;
+            messages.appendChild(messageDiv);
+            messages.scrollTop = messages.scrollHeight; // Scroll to bottom
+        }
+        
+        function appendOutgoingMessage(message) {
+            const messages = document.querySelector(".messages");
+            const messageDiv = document.createElement("div");
+            messageDiv.classList.add("message", "outgoing-message");
+            messageDiv.innerText = message;
+            messages.appendChild(messageDiv);
+            messages.scrollTop = messages.scrollHeight; // Scroll to bottom
+        }
+
+        const socket = io();
+        let room = null;
+        socket.emit("joinroom");
+        
+        socket.on('roomJoined', roomId => {
+            room = roomId;
+            console.log(room);
+        });
+        
+        document.querySelector("button").addEventListener("click", () => {
+            const input = document.querySelector("input");
+            const message = input.value.trim();
+            if (message) {
+                appendOutgoingMessage(message);
+                input.value = "";
+                socket.emit("message", { message, room });
+            }
+        });
+        
+        socket.on("message", message => {
+            console.log(message);
+            appendIncomingMessage(message);
+        });
+    </script>
+</body>
+
+</html>
